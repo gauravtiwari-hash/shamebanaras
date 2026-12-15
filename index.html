@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="theme-color" content="#17120f">
+		<meta name="description" content="Sam-e-Banaras, Kadma, Jamshedpur — chai, chips chaat, Maggi and more. Taste of Banaras in every evening.">
+		<title>Sam-e-Banaras | Chai, Chaat &amp; More</title>
+		<style>
+			:root {
+				--bg: #17120f;
+				--panel: #241b16;
+				--cream: #fff4df;
+				--muted: #c9b9a3;
+				--orange: #ff9b35;
+				--red: #e94d35;
+				--green: #a7bd78;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--cream);
+				font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+				line-height: 1.55;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.wrap {
+				width: min(1120px, 92%);
+				margin: auto;
+			}
+
+			header {
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 5;
+				padding: 20px 0;
+			}
+
+			.nav {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 18px;
+			}
+
+			.brand {
+				font-weight: 900;
+				font-size: 1.18rem;
+				letter-spacing: .04em;
+			}
+
+			.brand span {
+				color: var(--orange);
+			}
+
+			.navlinks {
+				display: flex;
+				gap: 24px;
+				color: #fff0d8;
+				font-size: .92rem;
+			}
+
+			.navlinks a:hover {
+				color: var(--orange);
+			}
+
+			.hero {
+				min-height: 680px;
+				display: grid;
+				align-items: center;
+				position: relative;
+				isolation: isolate;
+				padding: 120px 0 70px;
+				overflow: hidden;
+				background: #211811;
+			}
+
+			.hero:before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(90deg, rgba(18, 12, 9, .94), rgba(18, 12, 9, .74) 48%, rgba(18, 12, 9, .18)), url('images/shop-front.jpg') center/cover;
+				z-index: -1;
+			}
+
+			.eyebrow {
+				display: inline-flex;
+				align-items: center;
+				gap: 9px;
+				color: var(--orange);
+				font-weight: 800;
+				text-transform: uppercase;
+				letter-spacing: .14em;
+				font-size: .75rem;
+			}
+
+			h1 {
+				font-size: clamp(3.1rem, 8vw, 6.2rem);
+				line-height: .98;
+				letter-spacing: -.055em;
+				margin: 18px 0;
+				max-width: 720px;
+			}
+
+			h1 em {
+				font-style: normal;
+				color: var(--orange);
+			}
+
+			.hero p {
+				max-width: 520px;
+				color: #f1dfc7;
+				font-size: 1.12rem;
+			}
+
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+				margin-top: 28px;
+			}
+
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: 13px 20px;
+				border-radius: 999px;
+				font-weight: 800;
+				border: 1px solid transparent;
+				transition: .2s;
+			}
+
+			.btn.primary {
+				background: var(--orange);
+				color: #24150b;
+			}
+
+			.btn.secondary {
+				border-color: #d8c4a4;
+				color: var(--cream);
+			}
+
+			.btn:hover {
+				transform: translateY(-2px);
+				filter: brightness(1.06);
+			}
+
+			.hero-note {
+				margin-top: 30px;
+				color: #e9d8c2;
+				font-size: .9rem;
+			}
+
+			.hero-note b {
+				color: var(--green);
+			}
+
+			section {
+				padding: 82px 0;
+			}
+
+			.section-top {
+				text-align: center;
+				max-width: 650px;
+				margin: 0 auto 38px;
+			}
+
+			.kicker {
+				color: var(--orange);
+				font-size: .75rem;
+				font-weight: 900;
+				letter-spacing: .16em;
+				text-transform: uppercase;
+			}
+
+			.section-top h2 {
+				font-size: clamp(2rem, 5vw, 3.3rem);
+				line-height: 1.08;
+				margin: 10px 0;
+			}
+
+			.section-top p {
+				color: var(--muted);
+				margin: 0;
+			}
+
+			.menu-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 17px;
+			}
+
+			.menu-card {
+				background: var(--panel);
+				border: 1px solid #443126;
+				border-radius: 20px;
+				padding: 23px;
+				position: relative;
+				overflow: hidden;
+			}
+
+			.menu-card:after {
+				content: "";
+				position: absolute;
+				width: 110px;
+				height: 110px;
+				border-radius: 50%;
+				background: rgba(255, 155, 53, .07);
+				right: -35px;
+				top: -35px;
+			}
+
+			.food-icon {
+				font-size: 2rem;
+			}
+
+			.menu-card h3 {
+				font-size: 1.25rem;
+				margin: 9px 0 4px;
+			}
+
+			.menu-card p {
+				color: var(--muted);
+				font-size: .9rem;
+				margin: 0 0 16px;
+			}
+
+			.price-row {
+				display: flex;
+				justify-content: space-between;
+				gap: 12px;
+				padding: 9px 0;
+				border-top: 1px solid #49372a;
+				font-weight: 700;
+			}
+
+			.price {
+				color: var(--orange);
+				white-space: nowrap;
+			}
+
+			.tag {
+				display: inline-block;
+				margin-top: 10px;
+				color: var(--green);
+				font-size: .75rem;
+				font-weight: 800;
+			}
+
+			.gallery {
+				background: #211914;
+			}
+
+			.gallery-grid {
+				display: grid;
+				grid-template-columns: 1.2fr 1fr 1fr;
+				grid-template-rows: 220px 220px;
+				gap: 14px;
+			}
+
+			.gallery-grid img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				border-radius: 17px;
+				border: 1px solid #49372a;
+			}
+
+			.gallery-grid img:first-child {
+				grid-row: span 2;
+			}
+
+			.story {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 42px;
+				align-items: center;
+			}
+
+			.story img {
+				width: 100%;
+				height: 430px;
+				object-fit: cover;
+				border-radius: 22px;
+			}
+
+			.story h2 {
+				font-size: clamp(2rem, 5vw, 3.2rem);
+				line-height: 1.05;
+				margin: 12px 0;
+			}
+
+			.story p {
+				color: var(--muted);
+			}
+
+			.perks {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin-top: 22px;
+			}
+
+			.perks span {
+				background: #2b211a;
+				border: 1px solid #4a3829;
+				padding: 8px 12px;
+				border-radius: 99px;
+				font-size: .83rem;
+			}
+
+			.visit {
+				background: linear-gradient(135deg, #3b2417, #211611);
+				text-align: center;
+			}
+
+			.visit h2 {
+				font-size: clamp(2rem, 5vw, 3.2rem);
+				margin: 10px 0;
+			}
+
+			.visit p {
+				color: #e0cbb1;
+			}
+
+			.visit-card {
+				max-width: 650px;
+				margin: 25px auto 0;
+				padding: 25px;
+				border: 1px solid #755035;
+				background: rgba(0, 0, 0, .15);
+				border-radius: 20px;
+			}
+
+			.visit-card strong {
+				display: block;
+				font-size: 1.1rem;
+			}
+
+			.visit-card small {
+				color: #ddc6a8;
+			}
+
+			footer {
+				padding: 26px 0;
+				color: #bba991;
+				border-top: 1px solid #382a20;
+				font-size: .86rem;
+			}
+
+			.foot {
+				display: flex;
+				justify-content: space-between;
+				gap: 15px;
+				flex-wrap: wrap;
+			}
+
+			@media (max-width: 760px) {
+				.navlinks {
+					display: none;
+				}
+
+				.hero {
+					min-height: 640px;
+				}
+
+				.hero:before {
+					background: linear-gradient(90deg, rgba(18, 12, 9, .92), rgba(18, 12, 9, .55)), url('images/shop-front.jpg') 58% center/cover;
+				}
+
+				.menu-grid {
+					grid-template-columns: 1fr 1fr;
+				}
+
+				.story {
+					grid-template-columns: 1fr;
+					gap: 24px;
+				}
+
+				.story img {
+					height: 300px;
+				}
+
+				.gallery-grid {
+					grid-template-columns: 1fr 1fr;
+					grid-template-rows: 180px 180px;
+				}
+
+				.gallery-grid img:first-child {
+					grid-row: auto;
+					grid-column: span 2;
+				}
+			}
+
+			@media (max-width: 480px) {
+				section {
+					padding: 62px 0;
+				}
+
+				.menu-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.hero {
+					min-height: 610px;
+				}
+
+				.gallery-grid {
+					grid-template-rows: 150px 150px;
+				}
+
+				.btn {
+					width: 100%;
+				}
+			}
+
+			.founder {
+				display: grid;
+				grid-template-columns: minmax(220px, .85fr) 1.15fr;
+				gap: 34px;
+				align-items: center;
+			}
+
+			.founder-photo {
+				width: 100%;
+				height: 430px;
+				object-fit: cover;
+				object-position: center 35%;
+				border-radius: 24px;
+				border: 1px solid rgba(255, 255, 255, .12);
+				box-shadow: 0 18px 50px rgba(0, 0, 0, .3);
+			}
+
+			.founder-copy {
+				background: var(--panel);
+				border: 1px solid rgba(255, 255, 255, .09);
+				padding: 30px;
+				border-radius: 24px;
+			}
+
+			.founder-copy h2 {
+				margin: 10px 0 14px;
+			}
+
+			.founder-copy p {
+				color: var(--muted);
+			}
+
+			.wa-float {
+				position: fixed;
+				right: 18px;
+				bottom: 18px;
+				z-index: 20;
+				background: #25d366;
+				color: #062b14;
+				padding: 13px 19px;
+				border-radius: 999px;
+				font-weight: 900;
+				box-shadow: 0 8px 28px rgba(0, 0, 0, .4);
+			}
+
+			.wa-float:hover {
+				transform: translateY(-2px);
+			}
+
+			@media (max-width: 700px) {
+				.founder {
+					grid-template-columns: 1fr;
+				}
+
+				.founder-photo {
+					height: 360px;
+				}
+
+				.founder-copy {
+					padding: 23px;
+				}
+
+				.navlinks {
+					display: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="wrap nav">
+				<a class="brand" href="#">SAM-E-<span>BANARAS</span> ❤️</a>
+				<nav class="navlinks">
+					<a href="#menu">Menu</a>
+					<a href="#gallery">Our Shop</a>
+					<a href="#visit">Find Us</a>
+				</nav>
+				<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/917250637744?text=Hi%20Sam-e-Banaras%21%20I%20would%20like%20to%20place%20an%20order.">WhatsApp Order</a>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="wrap">
+					<div class="eyebrow">☕ Chai • Chaat • Chill &amp; Chat</div>
+					<h1>Banaras ka swaad,<br><em>Jamshedpur</em> ke saath.</h1>
+					<p>Chai ki chuski ho ya chatpati chips chaat — come hungry, leave happy. Your evening food stop at Kadma!</p>
+					<div class="actions">
+						<a class="btn primary" href="#menu">View Our Menu ↓</a>
+						<a class="btn secondary" href="#visit">Find Our Shop</a>
+					</div>
+					<div class="hero-note">📍 <b>Kadma, Bhatia Basti Auto Stand</b> · Jamshedpur</div>
+				</div>
+			</section>
+
+			<section id="menu">
+				<div class="wrap">
+					<div class="section-top">
+						<div class="kicker">Freshly served, full of flavour</div>
+						<h2>Something tasty for every mood.</h2>
+						<p>Simple favourites, street-style taste, and prices that make you smile.</p>
+					</div>
+					<div class="menu-grid">
+						<article class="menu-card">
+							<div class="food-icon">🥔</div>
+							<h3>Chips Chaat</h3>
+							<p>Crunchy, tangy and loaded with chatpata flavour.</p>
+							<div class="price-row"><span>Small</span><span class="price">₹40</span></div>
+							<div class="price-row"><span>Large</span><span class="price">₹70</span></div>
+							<span class="tag">CUSTOMER FAVOURITE</span>
+						</article>
+						<article class="menu-card">
+							<div class="food-icon">🍜</div>
+							<h3>Maggi</h3>
+							<p>Hot, comforting and made fresh to order.</p>
+							<div class="price-row"><span>Half</span><span class="price">₹40</span></div>
+							<div class="price-row"><span>Full</span><span class="price">₹70</span></div>
+						</article>
+						<article class="menu-card">
+							<div class="food-icon">☕</div>
+							<h3>Kullad Chai</h3>
+							<p>Chai served the desi way in a kullad.</p>
+							<div class="price-row"><span>Regular</span><span class="price">₹10</span></div>
+							<div class="price-row"><span>Special</span><span class="price">₹15</span></div>
+							<div class="price-row"><span>Premium</span><span class="price">₹20</span></div>
+						</article>
+						<article class="menu-card">
+							<div class="food-icon">🥪</div>
+							<h3>Pav Chips Chaat</h3>
+							<p>A fun twist with pav and crunchy chips.</p>
+							<div class="price-row"><span>Per plate</span><span class="price">₹50</span></div>
+							<span class="tag">MUST TRY</span>
+						</article>
+						<article class="menu-card">
+							<div class="food-icon">🍔</div>
+							<h3>Vada Pav</h3>
+							<p>A classic street-food bite, served fresh.</p>
+							<div class="price-row"><span>Price</span><span class="price">Ask at shop</span></div>
+						</article>
+						<article class="menu-card">
+							<div class="food-icon">❤️</div>
+							<h3>Made with love</h3>
+							<p>Drop by with friends, enjoy a snack and make your evening better.</p>
+							<div class="price-row"><span>Good vibes</span><span class="price">Always</span></div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="gallery" id="gallery">
+				<div class="wrap">
+					<div class="section-top">
+						<div class="kicker">A little glimpse</div>
+						<h2>Our little corner of Banaras.</h2>
+						<p>Find us, bring your appetite, and try your favourite street-food treat.</p>
+					</div>
+					<div class="gallery-grid">
+						<img src="images/shop-front.jpg" alt="Sam-e-Banaras shop front">
+						<img src="images/chips-chaat.jpg" alt="Fresh chips chaat">
+						<img src="images/pav-chips-chaat.jpg" alt="Pav chips chaat">
+						<img src="images/shop-counter.jpg" alt="Shop counter">
+						<img src="images/stall-wide.jpg" alt="Sam-e-Banaras food stall">
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="wrap story">
+					<img src="images/pav-chips-chaat.jpg" alt="A serving of pav chips chaat">
+					<div>
+						<div class="kicker">Taste of Banaras in every evening</div>
+						<h2>Good food. Desi vibes. Apna style.</h2>
+						<p>From kullad chai to chatpati chips chaat and hot Maggi, Sam-e-Banaras is here to make your snack breaks special.</p>
+						<p>Come by after school, work, or an evening walk — there's always something tasty waiting.</p>
+						<div class="perks">
+							<span>☕ Kullad Chai</span>
+							<span>🌶️ Chatpata Chaat</span>
+							<span>🍜 Hot Maggi</span>
+							<span>❤️ Desi Vibes</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="founder">
+				<div class="wrap founder">
+					<img class="founder-photo" src="images/founder.jpg" alt="Sam-e-Banaras founder">
+					<div class="founder-copy">
+						<div class="kicker">The person behind the flavours</div>
+						<h2>Meet the Founder ❤️</h2>
+						<p>Namaste! Welcome to Sam-e-Banaras. I started this little food spot to share the street-food flavours I love — from kullad chai and Maggi to our special chips chaat.</p>
+						<p>Thank you for supporting our shop and being part of our journey in Jamshedpur. Aapka pyaar hi hamari asli strength hai!</p>
+						<a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/917250637744?text=Hi%20Sam-e-Banaras%21%20I%20would%20like%20to%20place%20an%20order.">Say Hello on WhatsApp ↗</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="visit" id="visit">
+				<div class="wrap">
+					<div class="kicker">Come say hello</div>
+					<h2>See you at Sam-e-Banaras!</h2>
+					<p>Visit us for your evening chai and chaat fix.</p>
+					<div class="visit-card">
+						<strong>📍 Kadma, Bhatia Basti Auto Stand</strong>
+						<small>Jamshedpur, Jharkhand, India</small>
+						<div class="actions" style="justify-content: center">
+							<a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Sam-e-Banaras+Kadma+Bhatia+Basti+Auto+Stand+Jamshedpur">Open in Google Maps ↗</a>
+							<a class="btn secondary" href="#menu">See Menu</a>
+							<a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/917250637744?text=Hi%20Sam-e-Banaras%21%20I%20would%20like%20to%20place%20an%20order.">WhatsApp: +91 72506 37744</a>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/917250637744?text=Hi%20Sam-e-Banaras%21%20I%20would%20like%20to%20place%20an%20order.">☏ Order on WhatsApp</a>
+
+		<footer>
+			<div class="wrap foot">
+				<span>© <span id="year"></span> Sam-e-Banaras. Made with ❤️ in Jamshedpur.</span>
+				<span>Chai • Chips Chaat • Maggi • Pav Chips Chaat</span>
+			</div>
+		</footer>
+
+		<script>
+			document.getElementById('year').textContent = new Date().getFullYear();
+		</script>
+	</body>
+</html>
